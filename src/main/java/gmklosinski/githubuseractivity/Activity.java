@@ -97,6 +97,12 @@ public class Activity {
             }
         }
 
+        reportWeeks(weekAgoPushes, lastWeekRegistered.get());
+    }
+
+    private static void reportWeeks(
+            List<Integer> weekAgoPushes,
+            int lastWeek) {
         if (weekAgoPushes.isEmpty()) {
             System.out.println("No pushes registered.");
             return;
@@ -112,10 +118,7 @@ public class Activity {
 
         int week;
 
-        for (
-                week = 0;
-                week <= lastWeekRegistered.get();
-                week++) {
+        for (week = 0; week <= lastWeek; week++) {
             System.out.print(weekPushCount[week]);
         }
 
