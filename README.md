@@ -27,5 +27,5 @@ the following roadmap:
 
 - [x] Consider push events only
 - [x] Count push events per week
-- [ ] Refactor long printing method
+- [x] Refactor long printing method
 - [ ] Test printing
