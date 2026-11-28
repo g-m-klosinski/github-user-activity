@@ -21,12 +21,9 @@ public class Activity {
         }
 
         username = args[0];
-
-        System.out.println("activity viewer created");
     }
 
     void fetch() throws IOException, InterruptedException {
-        System.out.println("fetch invoked");
         final String urlPattern =
                 "https://api.github.com/users/%s/events/public?per_page=%d";
 
@@ -51,13 +48,11 @@ public class Activity {
     }
 
     void prettyPrint() throws JsonProcessingException {
-        System.out.println("printing invoked");
-
-        Report report = new Report(
+        Reporter reporter = new Reporter(
                 activityString,
                 maxEvents
         );
 
-        report.printWeeks();
+        System.out.println(reporter.weekChart());
     }
 }

@@ -6,18 +6,26 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
-public class Report {
+/**
+ * Reports push events in graphical form
+ */
+public class Reporter {
     final int HALF_YEAR_WEEKS = 27;
     final int WEEKS_ACCOUNTED = HALF_YEAR_WEEKS;
     List<Integer> weekAgoPushes;
     Optional<Integer> lastWeekRegistered;
 
-    public Report(String activityJSON, int maxEvents)
+    /**
+     * Collects push events
+     * @param activityJSON A GitHub user activity
+     * @param maxEvents Number of activity items requested
+     *                  from API
+     * @throws JsonProcessingException
+     */
+    public Reporter(String activityJSON, int maxEvents)
             throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode tree = mapper.readTree(activityJSON);
@@ -45,6 +53,12 @@ public class Report {
         }
     }
 
+    /**
+     * Computes time in weeks elapsed from the event Report
+     * @param event An entry from activity list
+     * @param now Current date
+     * @return Number of weeks elapsed
+     */
     private static long getWeeksElapsed(JsonNode event,
                                         LocalDate now) {
         final int DATE_STRING_LENGTH = 10;
@@ -62,31 +76,32 @@ public class Report {
         return weeksElapsed;
     }
 
-    public void printWeeks() {
+    public String weekChart() {
         if (lastWeekRegistered.isEmpty()
                 || weekAgoPushes.isEmpty()) {
-            System.out.println("No pushes registered.");
-            return;
+            return "No pushes registered.";
         }
 
-        int[] weekPushCount = new int[WEEKS_ACCOUNTED];
+        int lastWeek = lastWeekRegistered.get();
+
+        int[] weekPushCount = new int[lastWeek + 1];
 
         for (int week : weekAgoPushes) {
             weekPushCount[week]++;
         }
 
-        int week;
+        StringBuffer chart = new StringBuffer();
 
-        for (
-                week = 0;
-                week <= lastWeekRegistered.get();
-                week++
-        ) {
-            System.out.print(weekPushCount[week]);
-        }
+        chart.append(
+                Arrays.stream(weekPushCount)
+                        .mapToObj(Integer::toString)
+                        .collect(Collectors.joining())
+        );
 
-        for (; week < WEEKS_ACCOUNTED; week++) {
-            System.out.print("?");
-        }
+        chart.append(
+                "?".repeat(WEEKS_ACCOUNTED - lastWeek)
+        );
+
+        return chart.toString();
     }
 }
