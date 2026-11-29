@@ -76,6 +76,20 @@ public class Reporter {
         return weeksElapsed;
     }
 
+    /**
+     * Displays a chart of number of pushes per each week.
+     *
+     * If a week is beyond the last retrieved activity,
+     * it is considered as unknown and displayed as "?".
+     *
+     * Example
+     * -------
+     * For `weekAgoPushes` being [0, 0, 0, 1, 3, 3]
+     * and `lastWeekRegistered` being 5, we obtain:
+     * 310200?????????????????????
+     *
+     * @return A chart being a single string
+     */
     public String weekChart() {
         if (lastWeekRegistered.isEmpty()
                 || weekAgoPushes.isEmpty()) {
