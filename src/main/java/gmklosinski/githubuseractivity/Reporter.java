@@ -20,9 +20,10 @@ public class Reporter {
 
     /**
      * Collects push events
+     * 
      * @param activityJSON A GitHub user activity
-     * @param maxEvents Number of activity items requested
-     *                  from API
+     * @param maxEvents    Number of activity items requested
+     *                     from API
      * @throws JsonProcessingException
      */
     public Reporter(String activityJSON, int maxEvents)
@@ -55,12 +56,13 @@ public class Reporter {
 
     /**
      * Computes time in weeks elapsed from the event Report
+     * 
      * @param event An entry from activity list
-     * @param now Current date
+     * @param now   Current date
      * @return Number of weeks elapsed
      */
     private static long getWeeksElapsed(JsonNode event,
-                                        LocalDate now) {
+            LocalDate now) {
         final int DATE_STRING_LENGTH = 10;
 
         String dateString = event.get("created_at").asText()
@@ -70,8 +72,7 @@ public class Reporter {
 
         long weeksElapsed = ChronoUnit.WEEKS.between(
                 date,
-                now
-        );
+                now);
 
         return weeksElapsed;
     }
@@ -88,7 +89,8 @@ public class Reporter {
      * and `lastWeekRegistered` being 5, we obtain:
      * 310200?????????????????????
      *
-     * @return A chart being a single string
+     * @return A chart being a single string or
+     *         "No pushes registered." message
      */
     public String weekChart() {
         if (lastWeekRegistered.isEmpty()
@@ -109,12 +111,10 @@ public class Reporter {
         chart.append(
                 Arrays.stream(weekPushCount)
                         .mapToObj(Integer::toString)
-                        .collect(Collectors.joining())
-        );
+                        .collect(Collectors.joining()));
 
         chart.append(
-                "?".repeat(WEEKS_ACCOUNTED - lastWeek)
-        );
+                "?".repeat(WEEKS_ACCOUNTED - lastWeek));
 
         return chart.toString();
     }
