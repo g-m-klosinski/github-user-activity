@@ -19,13 +19,3 @@ The application will print the activity.
 
 The application depicts the last half a year.
 It prints push event number for subsequent weeks.
-
-## Roadmap
-
-The application is already functional and has
-the following roadmap:
-
-- [x] Consider push events only
-- [x] Count push events per week
-- [x] Refactor long printing method
-- [ ] Test printing
