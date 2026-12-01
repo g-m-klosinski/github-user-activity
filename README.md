@@ -13,7 +13,10 @@ Pass the username as an argument, for example:
 ./mvnw exec:java -Dexec.args="g-m-klosinski"
 ```
 
-The application will print the activity.
+The application will print the activity:
+```
+40564???????????????????????
+```
 
 ## Output Format
 
